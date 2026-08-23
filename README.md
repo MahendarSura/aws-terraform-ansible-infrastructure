@@ -1,645 +1,212 @@
-- [**README**](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#)
-- [svgCode of conduct](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#)
-- [svgContributing](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#)
-- [svgMIT license](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#)
-- [svgSecurity](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#)
-
+cat << 'EOF' > README.md
 # 🚀 Enterprise AWS Infrastructure Automation with Terraform & Ansible
 
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-enterprise-aws-infrastructure-automation-with-terraform--ansible)
+![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?style=flat&logo=amazon-web-services)
+![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?style=flat&logo=terraform)
+![Ansible](https://img.shields.io/badge/Ansible-Config%20Mgmt-EE0000?style=flat&logo=ansible)
+![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=flat&logo=docker)
+![Nginx](https://img.shields.io/badge/Nginx-Reverse%20Proxy-009639?style=flat&logo=nginx)
+![Checkov](https://img.shields.io/badge/Security-Checkov-red?style=flat)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat)
 
-AWS Terraform Ansible GitHub Actions Security Monitoring
+An enterprise-grade, multi-environment infrastructure automation platform. This project provisions multi-tier AWS infrastructure using **Modular Terraform** and configures production-ready application nodes with **Ansible** following CIS security benchmarks, container orchestration, and continuous compliance checks.
 
-A production-style enterprise AWS infrastructure automation project using modern DevOps and Infrastructure as Code practices including:
+---
 
-- Infrastructure as Code with Terraform
-- Configuration management with Ansible
-- Multi-environment infrastructure provisioning
-- AWS networking and compute automation
-- IAM and security configuration
-- Amazon RDS database infrastructure
-- CloudWatch monitoring and logging
-- Automated security validation
-- CI/CD automation with GitHub Actions
+## 🏗️ Architecture
 
-# 🏗️ Architecture
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#%EF%B8%8F-architecture)
-
-                     Developers
-                          |
-                          |
-                   GitHub Repository
-                          |
-             -------------------------
-             |                       |
-      GitHub Actions             Manual CLI
-             |                       |
-             -----------+-------------
-                        |
-                Terraform Automation
-                        |
-          -----------------------------
-          |            |              |
-         VPC          IAM             EC2
-          |                           |
-   ----------------              Application
-   |              |
-
-Public Subnets Private Subnets
+                              Internet
+                                 |
+                                 v
+             +---------------------------------------+
+             |       AWS Internet Gateway (IGW)      |
+             +-------------------+-------------------+
+                                 |
+             +-------------------v-------------------+
+             |    Public Subnets (NAT Gateway / ALB)  |
+             |      CIDR: 10.0.1.0/24, 10.0.2.0/24   |
+             +-------------------+-------------------+
+                                 |
+   +-----------------------------+-----------------------------+
+   |                                                           |
++------v----------------------------------+       +----------------v-------------------------+
+| Private App Subnet 1 (AZ-1a)            |       | Private App Subnet 2 (AZ-1b)             |
+|  - EC2 App Node 1 (Ubuntu 22.04 LTS)    |       |  - EC2 App Node 2 (Ubuntu 22.04 LTS)     |
+|  - SSH & UFW Firewall Hardening         |       |  - SSH & UFW Firewall Hardening          |
+|  - Nginx Reverse Proxy (Port 80/443)    |       |  - Nginx Reverse Proxy (Port 80/443)     |
+|  - Docker Container Runtime             |       |  - Docker Container Runtime              |
+|  - Prometheus Node Exporter (Port 9100) |       |  - Prometheus Node Exporter (Port 9100)  |
++----------------------+------------------+       +-------------------+----------------------+
+|                                              |
++----------------------+-----------------------+
 |
-Amazon RDS
++----------------v------------------+
+| Private Database Subnets (Multi-AZ)|
+|   - Amazon RDS PostgreSQL 15      |
+|   - Encrypted gp3 Storage (Port 5432)|
++-----------------------------------+
+
+
+---
+
+## 🔄 Automated Provisioning & Configuration Flow
+
+Developer / CI Trigger
 |
-CloudWatch
-Monitoring
-
-                        |
-                   Ansible
-                        |
-          -----------------------------
-          |             |             |
-        Common        Docker         Nginx
-        Role          Role           Role
-                        |
-                   Monitoring
-                      Role
-
-**svg**
-
-Terraform provisions the AWS infrastructure while Ansible performs configuration management and server provisioning.
-
-The infrastructure follows an enterprise-oriented architecture with separate environments for:
-
-Development → Dev Infrastructure
-
-Staging → Staging Infrastructure
-
-Production → Production Infrastructure
-
-Terraform manages the cloud resources and Ansible configures the provisioned servers.
-
-# 🔄 Infrastructure Automation Pipeline
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-infrastructure-automation-pipeline)
-
-
-Developer Push
-|
-|
+v
 GitHub Repository
 |
+v
+GitHub Actions CI/CD Pipeline
+- Terraform fmt & validate
+- Checkov CIS Security Scan
+- Ansible Syntax & Linting
 |
-GitHub Actions
+v
+Terraform Provisioning (AWS)
+- Multi-AZ VPC & Isolated Subnets
+- Security Groups & IAM Roles
+- EC2 App Compute & RDS PostgreSQL
 |
-|
-Security Validation
-|
-|
-Terraform Init
-|
-|
-Terraform Validate
-|
-|
-Terraform Plan
-|
-|
-Terraform Apply
-|
-|
-AWS Infrastructure
-|
-|
-Ansible Configuration
-|
-|
-Server Provisioning
-|
-|
-Monitoring & Security
+v
+Ansible Configuration Orchestration
+- System Hardening (SSH/UFW)
+- Docker Engine & Nginx Reverse Proxy
+- Prometheus Node Exporter Daemon
 
 
-**svg**
+---
 
-The automation pipeline validates infrastructure configuration before provisioning AWS resources.
+## 🛠️ Tech Stack
 
-The workflow separates infrastructure provisioning from server configuration:
+* **Cloud Provider:** AWS (VPC, EC2, RDS, IAM, CloudWatch, Internet Gateway)
+* **Infrastructure as Code (IaC):** Terraform (Reusable Modules, Multi-Environment)
+* **Configuration Management:** Ansible (Roles, Playbooks, Inventory, Handlers)
+* **Containerization & Proxy:** Docker Engine, Nginx Web Server
+* **Security & Compliance:** Checkov Static Analysis, CIS Benchmark Hardening, UFW
+* **Monitoring & Telemetry:** Prometheus Node Exporter, CloudWatch Alarms
+* **CI/CD Automation:** GitHub Actions, Shell Scripting, Makefile
 
-Terraform → AWS Infrastructure Provisioning
+---
 
-Ansible → Server Configuration Management
+## 📂 Repository Structure
 
-GitHub Actions → CI/CD Automation
-
-Security Workflows → Security Validation
-
-# 🛠️ Tech Stack
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#%EF%B8%8F-tech-stack)
-
-## Cloud Platform
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#cloud-platform)
-
-Amazon Web Services (AWS)
-
-Amazon VPC
-
-Amazon EC2
-
-Amazon RDS
-
-AWS IAM
-
-Amazon CloudWatch
-
-## Infrastructure as Code
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#infrastructure-as-code)
-
-Terraform
-
-Terraform Modules
-
-Terraform Environments
-
-Terraform Provider
-
-## Configuration Management
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#configuration-management)
-
-Ansible
-
-Ansible Roles
-
-Ansible Inventory
-
-Ansible Playbooks
-
-Ansible Group Variables
-
-## Automation & CI/CD
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#automation--cicd)
-
-GitHub Actions
-
-Shell Automation
-
-Makefile
-
-Infrastructure Validation
-
-Automated Provisioning
-
-## Monitoring & Security
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#monitoring--security)
-
-Amazon CloudWatch
-
-Infrastructure Logging
-
-Security Automation
-
-Terraform Validation
-
-Security Workflows
-
-Configuration Hardening
-
-# 📂 Repository Structure
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-repository-structure)
-
-
+```text
 aws-terraform-ansible-infrastructure/
-
 ├── .github/
-│ └── workflows/
-│ ├── ansible.yml
-│ ├── security.yml
-│ └── terraform.yml
+│   └── workflows/
+│       ├── ci.yml                 # Terraform & Ansible automated linting/validation
+│       └── security.yml           # Checkov static security analysis
 │
 ├── ansible/
-│ ├── inventory/
-│ │ ├── dev/
-│ │ ├── staging/
-│ │ └── prod/
-│ │
-│ ├── group_vars/
-│ │ ├── dev.yml
-│ │ ├── staging.yml
-│ │ └── prod.yml
-│ │
-│ ├── playbooks/
-│ ├── roles/
-│ │ ├── common/
-│ │ ├── docker/
-│ │ ├── monitoring/
-│ │ └── nginx/
-│ │
-│ ├── ansible.cfg
-│ ├── requirements.yml
-│ └── site.yml
+│   ├── ansible.cfg                # Optimized Ansible configuration
+│   ├── requirements.yml           # External galaxy collection dependencies
+│   ├── site.yml                   # Master configuration orchestration playbook
+│   ├── group_vars/                # Multi-environment variable definitions (dev, staging, prod)
+│   ├── inventory/                 # Dynamic and static host inventories
+│   └── roles/
+│       ├── common/                # System packages, APT cache, dependencies
+│       ├── security/              # SSH hardening, UFW firewall enforcement
+│       ├── docker/                # Docker engine & container runtime setup
+│       ├── nginx/                 # Reverse proxy & custom routing configuration
+│       └── monitoring/            # Prometheus Node Exporter service daemon
 │
 ├── terraform/
-│ ├── environments/
-│ │ ├── dev/
-│ │ ├── staging/
-│ │ └── prod/
-│ │
-│ ├── modules/
-│ │ ├── ec2/
-│ │ ├── iam/
-│ │ ├── monitoring/
-│ │ ├── rds/
-│ │ └── vpc/
-│ │
-│ ├── backend.tf
-│ ├── main.tf
-│ ├── outputs.tf
-│ ├── providers.tf
-│ └── variables.tf
-│
-├── security/
+│   ├── main.tf                    # Root composition calling core modules
+│   ├── variables.tf               # Global input variable schema
+│   ├── outputs.tf                 # Global outputs (VPC ID, IPs, DB Endpoint)
+│   ├── environments/              # Isolated workspace configurations
+│   │   ├── dev/                   # Dev environment root module & variables
+│   │   ├── staging/               # Staging environment definitions
+│   │   └── prod/                  # Production environment (Multi-AZ, high-availability)
+│   └── modules/                   # Reusable, encapsulated IaC components
+│       ├── vpc/                   # Multi-AZ networking topology
+│       ├── compute/               # EC2 compute fleets with EBS encryption
+│       ├── database/              # Amazon RDS PostgreSQL tier
+│       ├── security/              # Security groups with least-privilege rules
+│       └── monitoring/            # CloudWatch metric alarms & alerting
 │
 ├── scripts/
-│ ├── configure.sh
-│ ├── destroy.sh
-│ ├── provision.sh
-│ └── validate.sh
+│   ├── provision.sh               # Automated Terraform infrastructure provisioning
+│   ├── configure.sh               # Automated Ansible configuration deployment
+│   ├── validate.sh                # End-to-end linting & validation script
+│   └── destroy.sh                 # Safe teardown orchestrator
 │
-├── tests/
+├── security/
+│   ├── checkov/config.yaml        # Security scanner configuration
+│   └── policies/                  # Architecture security baselines
 │
-├── build-infrastructure.sh
-├── Makefile
-├── README.md
-├── SECURITY.md
-└── LICENSE
+├── docs/                          # Runbooks and architecture documentation
+├── Makefile                       # One-command operations manager
+└── README.md                      # Project documentation
+⚙️ Makefile Operations
+Simplify end-to-end operations using the bundled Makefile:
 
+Bash
+# View available commands
+make help
 
-**svg**
+# Code Formatting & Validation
+make fmt            # Recursively format Terraform files
+make validate       # Validate Terraform syntax & Ansible playbooks
+make lint           # Run Checkov security analysis
 
-# 💻 Running the Infrastructure
+# Execution (Default environment: dev)
+make plan AWS_ENV=dev        # Run Terraform Plan
+make apply AWS_ENV=dev       # Provision AWS Infrastructure
+make configure AWS_ENV=dev   # Run Ansible Configuration Management
+make destroy AWS_ENV=dev     # Tear down infrastructure
+🚀 Step-by-Step Deployment
+1. Prerequisites
+AWS CLI configured with appropriate credentials.
 
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-running-the-infrastructure)
+Terraform >= 1.5.0
 
-Clone repository:
+Ansible >= 2.15.0
 
-
-git clone https://github.com/MahendarSura/aws-terraform-ansible-infrastructure.git
-
-cd aws-terraform-ansible-infrastructure
-
-
-**svg**
-
-Initialize Terraform:
-
-
-cd terraform
-
-terraform init
-
-
-**svg**
-
-Validate Terraform configuration:
-
-
-terraform validate
-
-
-**svg**
-
-Format Terraform configuration:
-
-
-terraform fmt -recursive
-
-
-**svg**
-
-Review infrastructure changes:
-
-
-terraform plan
-
-
-**svg**
-
-Deploy infrastructure:
-
-
-terraform apply
-
-
-# 🌎 Multi-Environment Infrastructure
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-multi-environment-infrastructure)
-
-The project supports separate Terraform configurations for:
-
-## Development
-
-
+2. Validate Infrastructure Code
+Bash
+bash scripts/validate.sh
+3. Provision Infrastructure with Terraform
+Bash
 cd terraform/environments/dev
-
 terraform init
-terraform validate
 terraform plan
-terraform apply
+terraform apply -auto-approve
+4. Configure Application Servers with Ansible
+Bash
+cd ../../../ansible
+ansible-playbook -i inventory/dev/hosts.yml site.yml
+🔐 Security & Compliance
+CIS OS Hardening: Root SSH access disabled, password authentication blocked, maximum auth tries capped to 3.
 
+Network Isolation: Compute and Database instances run inside private subnets with no direct public IPs.
 
-## Staging
+Data Protection: EBS volumes and RDS database instances use AWS KMS encryption at rest.
 
+Static Analysis: Automated Checkov scans prevent infrastructure misconfigurations before deployment.
 
-cd terraform/environments/staging
+📊 Monitoring & Observability
+Prometheus Node Exporter: System-level telemetry (CPU, RAM, Disk I/O, Network) exported on port 9100.
 
-terraform init
-terraform validate
-terraform plan
-terraform apply
+CloudWatch Alarms: Automated alarms triggered on high CPU utilization (>80%) across compute instances.
 
+Nginx Health Endpoints: Dedicated /healthz routing for continuous availability checks.
 
-## Production
+📚 Key Engineering Takeaways
+Designed modular, reusable Terraform modules allowing consistent deployments across dev, staging, and prod.
 
+Decoupled infrastructure lifecycle management (Terraform) from configuration and hardening (Ansible).
 
-cd terraform/environments/prod
+Implemented defense-in-depth security with automated Checkov policy enforcement in CI/CD.
 
-terraform init
-terraform validate
-terraform plan
-terraform apply
+Established consistent operational patterns using Makefile abstractions and self-healing bash orchestrators.
 
+📄 License
+This project is open source and available under the MIT License.
+EOF
 
-Each environment maintains its own configuration while reusing the same Terraform modules.
-
-This provides:
-
-✅ Environment isolation
-
-✅ Reusable infrastructure modules
-
-✅ Consistent infrastructure
-
-✅ Easier environment management
-
-# ⚙️ Terraform Modules
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#%EF%B8%8F-terraform-modules)
-
-The Terraform infrastructure is organized into reusable modules.
-
-## VPC
-
-Creates the AWS networking infrastructure including:
-
-- VPC
-- Public subnets
-- Private subnets
-- Availability zones
-- Route configuration
-- Network security
-
-## EC2
-
-Manages application compute infrastructure including:
-
-- EC2 instances
-- Private subnet placement
-- IAM role integration
-- Security groups
-
-## IAM
-
-Manages AWS identity and access configuration including:
-
-- IAM roles
-- EC2 permissions
-- Instance profiles
-
-## RDS
-
-Manages database infrastructure including:
-
-- Amazon RDS
-- Database subnet configuration
-- Security groups
-- Database connectivity
-
-## Monitoring
-
-Manages infrastructure observability including:
-
-- CloudWatch log groups
-- Infrastructure logs
-- Application logs
-- Security logs
-
-# 🔧 Ansible Configuration Management
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-ansible-configuration-management)
-
-Ansible is used after infrastructure provisioning to configure and manage servers.
-
-Ansible roles include:
-
-Common Role → Base server configuration
-
-Docker Role → Docker installation and configuration
-
-Nginx Role → Nginx installation and configuration
-
-Monitoring Role → Monitoring configuration
-
-The project maintains separate inventories for:
-
-
-dev
-staging
-prod
-
-
-This allows environment-specific server configuration while keeping reusable Ansible roles.
-
-# 🔐 Security Implementation
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-security-implementation)
-
-Implemented security practices:
-
-✅ IAM-based AWS access control
-
-✅ Private subnet deployment for sensitive resources
-
-✅ Environment separation
-
-✅ Infrastructure validation
-
-✅ Automated security workflow
-
-✅ Server configuration hardening
-
-✅ Security-focused Ansible configuration
-
-✅ Terraform security validation
-
-✅ CloudWatch security logging
-
-The infrastructure is designed following enterprise cloud security practices and AWS security principles.
-
-# 📊 Monitoring & Observability
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-monitoring--observability)
-
-Monitoring is implemented using Amazon CloudWatch and infrastructure logging.
-
-The project maintains dedicated log groups for:
-
-Infrastructure Logs
-
-Application Logs
-
-Security Logs
-
-Provides:
-
-Infrastructure visibility
-
-Application monitoring
-
-Security event visibility
-
-Centralized logging
-
-Operational troubleshooting
-
-# 🧪 Testing & Validation
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-testing--validation)
-
-Terraform validation:
-
-
-terraform fmt -recursive
-
-terraform validate
-
-
-**svg**
-
-Ansible validation:
-
-
-ansible-playbook --syntax-check ansible/site.yml
-
-
-**svg**
-
-Repository validation:
-
-
-./scripts/validate.sh
-
-
-**svg**
-
-The project uses automated validation to identify configuration and infrastructure issues before deployment.
-
-# 🤖 Automation Scripts
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-automation-scripts)
-
-The repository includes reusable automation scripts.
-
-Infrastructure Provisioning:
-
-
-./scripts/provision.sh
-
-
-Configuration:
-
-
-./scripts/configure.sh
-
-
-Validation:
-
-
-./scripts/validate.sh
-
-
-Infrastructure Destruction:
-
-
-./scripts/destroy.sh
-
-
-These scripts simplify common infrastructure lifecycle operations.
-
-# 🔄 Infrastructure Lifecycle
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-infrastructure-lifecycle)
-
-
-Terraform
-|
-v
-AWS Infrastructure
-|
-v
-EC2 Instances
-|
-v
-Ansible Configuration
-|
-v
-Application Configuration
-|
-v
-Monitoring & Security
-
-
-The complete lifecycle is automated through Infrastructure as Code and configuration management.
-
-# 📚 What I Learned
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-what-i-learned)
-
-Building this project helped me understand real-world enterprise DevOps implementation:
-
-- Designing AWS infrastructure using Terraform
-- Creating reusable Terraform modules
-- Managing multiple environments
-- Automating EC2 and RDS infrastructure
-- Implementing IAM-based access control
-- Configuring servers using Ansible
-- Building reusable Ansible roles
-- Automating infrastructure validation
-- Implementing monitoring and logging
-- Integrating Terraform and Ansible with CI/CD
-- Applying cloud security best practices
-
-The biggest learning was separating infrastructure provisioning from configuration management.
-
-Terraform manages the cloud infrastructure while Ansible manages server configuration, creating a clean and reusable enterprise automation workflow.
-
-# 🤝 Contributions
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-contributions)
-
-Feel free to fork this repository, raise issues, submit pull requests, and suggest improvements.
-
-Contributions that improve infrastructure automation, security, monitoring, testing, and documentation are welcome.
-
-# 📄 License
-
-[svg](https://github.com/MahendarSura/aws-terraform-ansible-infrastructure#-license)
-
-MIT License
-
-⭐ If you find this project useful, consider giving it a star.
+git add README.md
+git commit -m "docs: enrich README with production architecture diagrams, flowcharts, and runbooks"
+git push origin main
+git push origin infrastructure-complete
