@@ -1,4 +1,4 @@
-# 🚀 **Enterprise AWS Infrastructure Automation with Terraform & Ansible**
+# 🚀 Enterprise AWS Infrastructure Automation with Terraform & Ansible
 
 [![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?style=for-the-badge&logo=amazon-web-services&logoColor=white)](https://aws.amazon.com/)
 [![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)](https://www.terraform.io/)
@@ -9,7 +9,7 @@
 
 ---
 
-## 📌 **Project Overview**
+## 📌 Project Overview
 
 An enterprise-style **AWS infrastructure automation platform** using **Terraform** for infrastructure provisioning and **Ansible** for server configuration, application-node automation, security hardening, and monitoring.
 
@@ -19,9 +19,8 @@ The project follows modern **Infrastructure as Code (IaC)** and **Configuration 
 
 ---
 
-## 🏗️ **Architecture**
+## 🏗️ Architecture
 
-```text
                               INTERNET
                                   |
                                   v
@@ -45,7 +44,7 @@ The project follows modern **Infrastructure as Code (IaC)** and **Configuration 
                               |                   |                   |
                               v                   v                   v
                          +---------+         +---------+        +-------------+
-                         | Nginx   |         | Docker  |        | Monitoring  |
+                         |  Nginx  |         | Docker  |        | Monitoring  |
                          | Reverse |         | Engine  |        | Node        |
                          | Proxy   |         |         |        | Exporter    |
                          +---------+         +---------+        +-------------+
@@ -67,11 +66,10 @@ The project follows modern **Infrastructure as Code (IaC)** and **Configuration 
 
                     Ansible configures application nodes
                     after infrastructure provisioning
-```
 
-### 🧩 **Architecture Components**
+### 🧩 Architecture Components
 
-| **Layer** | **Components** |
+| Layer | Components |
 |---|---|
 | ☁️ Cloud | AWS |
 | 🌐 Networking | VPC, Subnets, Multi-AZ Networking |
@@ -88,9 +86,8 @@ The project follows modern **Infrastructure as Code (IaC)** and **Configuration 
 
 ---
 
-## 🔄 **Infrastructure Automation Flow**
+## 🔄 Infrastructure Automation Flow
 
-```text
                               DEVELOPER
                                   |
                                   v
@@ -148,30 +145,29 @@ The project follows modern **Infrastructure as Code (IaC)** and **Configuration 
                     | Configured AWS             |
                     | Infrastructure             |
                     +----------------------------+
-```
 
 ---
 
-## 🛠️ **Technology Stack**
+## 🛠️ Technology Stack
 
-| **Category** | **Tools / Services** |
+| Category | Tools / Services |
 |---|---|
-| ☁️ **Cloud Platform** | AWS VPC, EC2, RDS, IAM, CloudWatch, Internet Gateway |
-| 🏗️ **Infrastructure as Code** | Terraform |
-| ⚙️ **Configuration Management** | Ansible |
-| 🐳 **Application Infrastructure** | Docker, Nginx, Ubuntu Linux |
-| 🔐 **Security** | Checkov, Security Groups, SSH Hardening, UFW |
-| 📊 **Monitoring** | Prometheus Node Exporter, CloudWatch |
-| 🚀 **CI/CD & Automation** | GitHub Actions, Bash, Makefile |
-| 🌎 **Environment Management** | Development, Staging, Production |
+| ☁️ Cloud Platform | AWS VPC, EC2, RDS, IAM, CloudWatch, Internet Gateway |
+| 🏗️ Infrastructure as Code | Terraform |
+| ⚙️ Configuration Management | Ansible |
+| 🐳 Application Infrastructure | Docker, Nginx, Ubuntu Linux |
+| 🔐 Security | Checkov, Security Groups, SSH Hardening, UFW |
+| 📊 Monitoring | Prometheus Node Exporter, CloudWatch |
+| 🚀 CI/CD & Automation | GitHub Actions, Bash, Makefile |
+| 🌎 Environment Management | Development, Staging, Production |
 
 ---
 
-## ☁️ **AWS Infrastructure**
+## ☁️ AWS Infrastructure
 
 The AWS infrastructure is provisioned and managed using **Terraform**.
 
-### 🏗️ **Infrastructure Components**
+### 🏗️ Infrastructure Components
 
 - 🌐 Amazon VPC
 - 🔀 Multi-AZ networking
@@ -195,13 +191,12 @@ Terraform configurations are organized into reusable modules and environment-spe
 
 ---
 
-## 🏗️ **Terraform Infrastructure as Code**
+## 🏗️ Terraform Infrastructure as Code
 
 Terraform is used to define AWS infrastructure declaratively.
 
-### 📁 **Terraform Structure**
+### 📁 Terraform Structure
 
-```text
 terraform/
 ├── main.tf
 ├── variables.tf
@@ -209,11 +204,9 @@ terraform/
 ├── providers.tf
 ├── modules/
 └── environments/
-```
 
-### 🔧 **Terraform Workflow**
+### 🔧 Terraform Workflow
 
-```text
 Terraform Configuration
         |
         v
@@ -230,17 +223,16 @@ terraform apply
         |
         v
 AWS Infrastructure
-```
 
 Terraform enables infrastructure changes to be version-controlled and reviewed through Git-based workflows.
 
 ---
 
-## 🐳 **Docker & Containerization**
+## 🐳 Docker & Containerization
 
 Docker is used to package application components into **portable, consistent, and deployable containers**.
 
-### 📦 **Containerization Includes**
+### 📦 Containerization Includes
 
 - 🐳 Docker build configurations
 - 📦 Containerized application components
@@ -249,9 +241,8 @@ Docker is used to package application components into **portable, consistent, an
 - 🚀 CI/CD container image workflows
 - 🔄 Automated container workflows
 
-### 🔄 **Container Workflow**
+### 🔄 Container Workflow
 
-```text
 Application Source
        |
        v
@@ -268,17 +259,16 @@ Container Registry
        |
        v
 Application Infrastructure
-```
 
 Containerization provides consistent application environments across development, staging, and production workflows.
 
 ---
 
-## ⚙️ **Ansible Configuration Management**
+## ⚙️ Ansible Configuration Management
 
 Ansible is used after Terraform infrastructure provisioning to configure and manage application nodes.
 
-### 🔧 **Ansible Automation Includes**
+### 🔧 Ansible Automation Includes
 
 - ⚙️ Common server configuration
 - 🐳 Docker Engine installation
@@ -293,11 +283,10 @@ Ansible roles are designed to be **reusable and idempotent**, allowing infrastru
 
 ---
 
-## 🌐 **Nginx Reverse Proxy**
+## 🌐 Nginx Reverse Proxy
 
 Nginx is used as a reverse proxy layer for application traffic.
 
-```text
                      Internet
                          |
                          v
@@ -305,14 +294,13 @@ Nginx is used as a reverse proxy layer for application traffic.
                   |    Nginx    |
                   | Reverse     |
                   | Proxy       |
-                  +------+------+
+                  +------+------+ 
                          |
                          v
                   +-------------+
                   | Application |
                   |    Nodes    |
                   +-------------+
-```
 
 Nginx provides:
 
@@ -324,11 +312,10 @@ Nginx provides:
 
 ---
 
-## 🗄️ **Amazon RDS**
+## 🗄️ Amazon RDS
 
 Amazon RDS provides the managed database layer inside the private database tier.
 
-```text
                   Private Application Tier
                              |
                              v
@@ -339,15 +326,13 @@ Amazon RDS provides the managed database layer inside the private database tier.
                              |
                              v
                       Database Layer
-```
 
 The database infrastructure is provisioned through Terraform and is isolated from the public network layer.
 
 ---
 
-## 📂 **Repository Structure**
+## 📂 Repository Structure
 
-```text
 aws-terraform-ansible-infrastructure/
 │
 ├── .github/
@@ -402,23 +387,21 @@ aws-terraform-ansible-infrastructure/
 ├── build-infrastructure.sh
 ├── SECURITY.md
 └── README.md
-```
 
 ---
 
-## 🌎 **Environment Strategy**
+## 🌎 Environment Strategy
 
 The infrastructure is organized into three environments:
 
-| **Environment** | **Purpose** |
+| Environment | Purpose |
 |---|---|
-| 🟢 **dev** | Development and infrastructure testing |
-| 🟡 **staging** | Pre-production validation |
-| 🔴 **prod** | Production infrastructure |
+| 🟢 dev | Development and infrastructure testing |
+| 🟡 staging | Pre-production validation |
+| 🔴 prod | Production infrastructure |
 
-### 🔄 **Environment Flow**
+### 🔄 Environment Flow
 
-```text
                      DEVELOPMENT
                            |
                            v
@@ -426,7 +409,6 @@ The infrastructure is organized into three environments:
                            |
                            v
                        PRODUCTION
-```
 
 Each environment has its own:
 
@@ -440,111 +422,94 @@ Environment isolation helps reduce configuration conflicts and deployment risk.
 
 ---
 
-## ⚙️ **Makefile Operations**
+## ⚙️ Makefile Operations
 
 The project provides a Makefile to simplify common infrastructure and automation operations.
 
-### 📋 **View Available Operations**
+### 📋 View Available Operations
 
-```bash
 make help
-```
 
-### 🧹 **Terraform Formatting & Validation**
+### 🧹 Terraform Formatting & Validation
 
-```bash
 make fmt
 make validate
-```
 
-### 🔍 **Security Analysis**
+### 🔍 Security Analysis
 
-```bash
 make lint
-```
 
-### 🚀 **Infrastructure Lifecycle**
+### 🚀 Infrastructure Lifecycle
 
-```bash
 make plan AWS_ENV=dev
 make apply AWS_ENV=dev
-```
 
-### ⚙️ **Ansible Configuration**
+### ⚙️ Ansible Configuration
 
-```bash
 make configure AWS_ENV=dev
-```
 
-### 🗑️ **Infrastructure Teardown**
+### 🗑️ Infrastructure Teardown
 
-```bash
 make destroy AWS_ENV=dev
-```
+
+| Command | Purpose |
+|---|---|
+| make help | Display available operations |
+| make fmt | Format Terraform configuration |
+| make validate | Validate infrastructure |
+| make lint | Run quality and security checks |
+| make plan AWS_ENV=dev | Generate Terraform plan |
+| make apply AWS_ENV=dev | Provision infrastructure |
+| make configure AWS_ENV=dev | Configure application nodes |
+| make destroy AWS_ENV=dev | Destroy environment infrastructure |
 
 ---
 
-## 🚀 **Deployment Workflow**
+## 🚀 Deployment Workflow
 
-### 1️⃣ **Validate the Project**
+### 1️⃣ Validate the Project
 
-```bash
 bash scripts/validate.sh
-```
 
 The validation process checks infrastructure and configuration before deployment.
 
-### 2️⃣ **Provision AWS Infrastructure**
+### 2️⃣ Provision AWS Infrastructure
 
 Navigate to the required Terraform environment:
 
-```bash
 cd terraform/environments/dev
-```
 
 Initialize Terraform:
 
-```bash
 terraform init
-```
 
 Review the infrastructure plan:
 
-```bash
 terraform plan
-```
 
 Provision the infrastructure:
 
-```bash
 terraform apply
-```
 
-### 3️⃣ **Configure Application Nodes**
+### 3️⃣ Configure Application Nodes
 
 Navigate to the Ansible directory:
 
-```bash
 cd ../../../ansible
-```
 
 Run the Ansible playbook:
 
-```bash
-ansible-playbook \
-  -i inventory/dev/hosts.yml \
-  site.yml
-```
+ansible-playbook -i inventory/dev/hosts.yml site.yml
 
 Ansible then configures the provisioned application nodes.
 
 ---
 
-## 🔐 **Security & DevSecOps**
+## 🔐 Security & DevSecOps
 
 Security is incorporated throughout both the **infrastructure provisioning** and **server configuration** lifecycle.
 
-### 🛡️ **Security Controls**
+### 🛡️ Security Controls
 
 - 🔐 IAM-based access control
 - 🛡️ Security Group based network controls
@@ -559,17 +524,14 @@ Security is incorporated throughout both the **infrastructure provisioning** and
 
 Security-related resources are maintained under:
 
-```text
 security/
-```
 
 ---
 
-## 🔍 **Security Scanning with Checkov**
+## 🔍 Security Scanning with Checkov
 
 Checkov is used to identify potential security and compliance issues in Infrastructure as Code.
 
-```text
 Terraform Configuration
         |
         v
@@ -583,15 +545,14 @@ Terraform Configuration
         |
         v
    Secure Infrastructure
-```
 
 ---
 
-## 📊 **Monitoring & Observability**
+## 📊 Monitoring & Observability
 
 The monitoring layer provides visibility into AWS infrastructure and application nodes.
 
-### 📈 **Monitoring Components**
+### 📈 Monitoring Components
 
 - 📈 Prometheus Node Exporter
 - ☁️ Amazon CloudWatch
@@ -600,9 +561,8 @@ The monitoring layer provides visibility into AWS infrastructure and application
 - 📊 Infrastructure resource monitoring
 - ❤️ Application-node health visibility
 
-### 🔭 **Monitoring Flow**
+### 🔭 Monitoring Flow
 
-```text
                     EC2 Application Node
                              |
               +--------------+--------------+
@@ -618,47 +578,35 @@ The monitoring layer provides visibility into AWS infrastructure and application
                              v
                       CloudWatch /
                    Prometheus Metrics
-```
 
 ---
 
-## 🧪 **Validation**
+## 🧪 Validation
 
 Infrastructure and configuration changes can be validated before deployment using project validation scripts and CI/CD workflows.
 
-### ✅ **Project Validation**
+### ✅ Project Validation
 
-```bash
 bash scripts/validate.sh
-```
 
-### 🧹 **Terraform Formatting**
+### 🧹 Terraform Formatting
 
-```bash
 terraform fmt -recursive
-```
 
-### 🔎 **Terraform Validation**
+### 🔎 Terraform Validation
 
-```bash
 terraform validate
-```
 
-### ⚙️ **Ansible Syntax Validation**
+### ⚙️ Ansible Syntax Validation
 
-```bash
-ansible-playbook --syntax-check \
-  -i ansible/inventory/dev/hosts.yml \
-  ansible/site.yml
-```
+ansible-playbook --syntax-check -i ansible/inventory/dev/hosts.yml ansible/site.yml
 
 ---
 
-## 🔄 **CI/CD Automation**
+## 🔄 CI/CD Automation
 
-GitHub Actions can be used to automate infrastructure validation and security checks.
+GitHub Actions automates infrastructure validation, configuration validation, and security checks.
 
-```text
                     Developer
                         |
                         v
@@ -677,13 +625,12 @@ GitHub Actions can be used to automate infrastructure validation and security ch
                         |
                         v
                 Deployment Ready
-```
 
 The CI/CD workflow helps detect infrastructure, configuration, and security issues before changes are deployed.
 
 ---
 
-## 📚 **Key Engineering Practices**
+## 📚 Key Engineering Practices
 
 This project demonstrates practical implementation of:
 
@@ -703,11 +650,10 @@ This project demonstrates practical implementation of:
 
 ---
 
-## 🎯 **Project Objectives**
+## 🎯 Project Objectives
 
 The main objectives of this project are:
 
-```text
         Infrastructure as Code
                 |
                 v
@@ -727,15 +673,14 @@ The main objectives of this project are:
                 |
                 v
         Repeatable Deployments
-```
 
 The overall platform is designed to make AWS infrastructure **repeatable, maintainable, secure, and easier to operate**.
 
 ---
 
-## 🏆 **What This Project Demonstrates**
+## 🏆 What This Project Demonstrates
 
-### ☁️ **Cloud**
+### ☁️ Cloud
 
 - AWS VPC
 - EC2
@@ -744,27 +689,27 @@ The overall platform is designed to make AWS infrastructure **repeatable, mainta
 - CloudWatch
 - Internet Gateway
 
-### 🏗️ **Infrastructure**
+### 🏗️ Infrastructure
 
 - Terraform
 - Modular Infrastructure
 - Environment Separation
 - Infrastructure Lifecycle Management
 
-### ⚙️ **Automation**
+### ⚙️ Automation
 
 - Ansible
 - Bash
 - Makefile
 - GitHub Actions
 
-### 🐳 **Application Infrastructure**
+### 🐳 Application Infrastructure
 
 - Docker
 - Nginx
 - Ubuntu Linux
 
-### 🔐 **Security**
+### 🔐 Security
 
 - Checkov
 - Security Groups
@@ -772,7 +717,7 @@ The overall platform is designed to make AWS infrastructure **repeatable, mainta
 - UFW
 - Least Privilege
 
-### 📊 **Monitoring**
+### 📊 Monitoring
 
 - Prometheus Node Exporter
 - CloudWatch
@@ -780,10 +725,22 @@ The overall platform is designed to make AWS infrastructure **repeatable, mainta
 
 ---
 
-## 📄 **License**
+## 📄 License
 
 This project is licensed under the **MIT License**.
 
 See the [LICENSE](LICENSE) file for details.
 
+---
 
+## ⭐ Project
+
+If you find this project useful, consider giving the repository a ⭐.
+
+### Enterprise AWS Infrastructure Automation with Terraform & Ansible
+
+**AWS • Terraform • Ansible • Docker • Nginx • Amazon EC2 • Amazon RDS • IAM • Checkov • CloudWatch • Prometheus • GitHub Actions**
+
+---
+
+# 🚀 Automate Infrastructure. Configure Consistently. Secure by Design. Operate Reliably.
