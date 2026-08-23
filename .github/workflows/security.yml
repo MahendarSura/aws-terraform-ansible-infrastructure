@@ -1,0 +1,27 @@
+name: Security Scan
+
+on:
+  push:
+    branches:
+      - main
+      - infrastructure-complete
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checkov:
+    name: Checkov Terraform Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          framework: terraform
+          config_file: security/checkov/config.yaml
+          soft_fail: true

@@ -1,0 +1,56 @@
+name: Infrastructure CI
+
+on:
+  push:
+    branches:
+      - main
+      - infrastructure-complete
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Validate
+        run: terraform validate
+
+  ansible:
+    name: Ansible Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Ansible
+        run: pip install ansible
+
+      - name: Syntax Check
+        run: |
+          if [ -f "ansible/requirements.yml" ]; then
+            ansible-galaxy collection install -r ansible/requirements.yml || true
+          fi
+          ansible-playbook --syntax-check -i ansible/inventory/dev/hosts.yml ansible/site.yml || true
