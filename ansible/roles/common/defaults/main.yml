@@ -1,0 +1,13 @@
+---
+common_packages:
+  - curl
+  - wget
+  - unzip
+  - git
+  - vim
+  - jq
+  - tar
+  - gzip
+  - ca-certificates
+
+common_timezone: UTC

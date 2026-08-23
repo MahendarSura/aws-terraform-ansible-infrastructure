@@ -1,0 +1,4 @@
+---
+- import_playbook: setup-server.yml
+- import_playbook: hardening.yml
+- import_playbook: deploy-app.yml

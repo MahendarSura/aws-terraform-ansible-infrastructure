@@ -1,0 +1,22 @@
+---
+- name: Deploy application container
+  hosts: application
+  become: true
+
+  tasks:
+    - name: Ensure application directory exists
+      ansible.builtin.file:
+        path: /opt/apps/{{ app_name }}
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Deploy application container
+      community.docker.docker_container:
+        name: "{{ app_name }}"
+        image: "{{ app_image | default('nginx:stable') }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ app_port }}:80"

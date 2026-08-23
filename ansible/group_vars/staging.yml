@@ -1,0 +1,3 @@
+---
+environment: staging
+app_image: nginx:stable

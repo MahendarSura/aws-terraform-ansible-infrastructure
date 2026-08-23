@@ -1,0 +1,15 @@
+---
+- name: Install monitoring utilities
+  ansible.builtin.package:
+    name: "{{ monitoring_packages }}"
+    state: present
+  when: monitoring_enabled
+
+- name: Ensure sysstat service is enabled
+  ansible.builtin.service:
+    name: sysstat
+    state: started
+    enabled: true
+  when:
+    - monitoring_enabled
+    - ansible_facts.os_family == "RedHat"

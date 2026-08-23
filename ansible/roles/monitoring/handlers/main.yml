@@ -1,0 +1,5 @@
+---
+- name: Restart monitoring service
+  ansible.builtin.service:
+    name: sysstat
+    state: restarted

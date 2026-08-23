@@ -1,0 +1,11 @@
+---
+- name: Base server configuration
+  hosts: application
+  become: true
+  gather_facts: true
+
+  roles:
+    - common
+    - docker
+    - nginx
+    - monitoring

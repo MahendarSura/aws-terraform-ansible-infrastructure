@@ -1,0 +1,11 @@
+---
+ansible_user: ec2-user
+
+app_name: enterprise-app
+app_port: 8080
+docker_package_name: docker
+nginx_package_name: nginx
+
+monitoring_enabled: true
+nginx_enabled: true
+docker_enabled: true

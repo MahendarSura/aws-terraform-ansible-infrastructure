@@ -1,0 +1,6 @@
+---
+monitoring_enabled: true
+monitoring_packages:
+  - htop
+  - sysstat
+  - procps-ng
