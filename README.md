@@ -786,14 +786,4 @@ This project is licensed under the **MIT License**.
 
 See the [LICENSE](LICENSE) file for details.
 
----
 
-## ⭐ **Project**
-
-If you find this project useful, consider giving the repository a ⭐ and exploring the implementation.
-
-**Enterprise AWS Infrastructure Automation with Terraform & Ansible**
-
----
-
-### 🚀 **Happy Automating!**
