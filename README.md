@@ -1,5 +1,4 @@
-cd /workspaces/aws-terraform-ansible-infrastructure && \
-cat << 'EOF' > README.md
+
 # 🚀 Enterprise AWS Infrastructure Automation with Terraform & Ansible
 
 [![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?style=flat&logo=amazon-web-services)](https://aws.amazon.com/)
